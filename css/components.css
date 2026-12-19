@@ -63,8 +63,90 @@
 .mobile-nav { display: none; }
 .toast { position: fixed; right: 20px; bottom: 20px; z-index: 100; max-width: calc(100% - 40px); border-radius: var(--radius-md); background: var(--color-text); color: var(--color-bg); padding: 12px 16px; box-shadow: var(--shadow-md); transform: translateY(20px); opacity: 0; pointer-events: none; transition: opacity var(--transition), transform var(--transition); }
 .toast.visible { opacity: 1; transform: translateY(0); }
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity 600ms ease, transform 600ms ease; }
-.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal { opacity: 1; transform: none; }
+.reveal-ready .reveal { transition: opacity 600ms ease, transform 600ms ease; }
+.reveal-ready .reveal.visible { opacity: 1; transform: translateY(0); }
 @media (max-width: 900px) { .nav { grid-template-columns: 1fr auto; } .nav-links, .nav-actions .btn { display: none; } .menu-toggle { display: inline-grid; } .mobile-nav { display: block; position: fixed; inset: 72px 0 auto; z-index: 49; border-bottom: 1px solid var(--color-border); background: var(--color-surface); padding: 12px 16px 20px; box-shadow: var(--shadow-md); } .mobile-nav[hidden] { display: none; } .mobile-nav a { display: flex; min-height: 44px; align-items: center; border-radius: var(--radius-sm); padding-inline: 12px; text-decoration: none; } .logo-strip-inner { grid-template-columns: 1fr 1fr; min-height: 140px; } .impact-grid, .service-grid { grid-template-columns: 1fr; } }
 @media (max-width: 900px) { .contact-card-grid { grid-template-columns: 1fr; } }
 @media (max-width: 540px) { .nav-brand span { font-size: var(--text-sm); } .nav-avatar { width: 36px; height: 36px; } .logo-strip-inner { grid-template-columns: 1fr 1fr; gap: 16px 8px; } .logo-strip-label { grid-column: 1 / -1; width: max-content; max-width: none; } .company-logo { width: 130px; } .footer-inner { align-items: flex-start; flex-direction: column; } .impact-card, .service-card { min-height: 0; } .timeline::before { left: 12px; } .timeline-item { padding-left: 42px; } .timeline-head { align-items: flex-start; flex-direction: column; } .timeline-card { padding: var(--space-5); } }
+
+/* Centered company logo strip */
+.logo-strip-inner {
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 1.25rem;
+	padding-block: 2rem;
+	text-align: center;
+}
+
+.logo-strip-label {
+	width: auto;
+	white-space: nowrap;
+	margin: 0;
+	color: var(--color-text-muted);
+}
+
+.logo-strip-logos {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.logo-strip-logos > a {
+	min-width: 44px;
+	min-height: 48px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 4px;
+	border-radius: var(--radius-sm);
+	outline-offset: 4px;
+}
+
+.company-logo {
+	width: 44px;
+	height: 42px;
+	max-width: 150px;
+	object-fit: contain;
+	filter: grayscale(1);
+	opacity: 0.7;
+	transition: filter var(--transition), opacity var(--transition), transform var(--transition);
+}
+
+.logo-strip-logos > a:nth-child(2) .company-logo,
+.logo-strip-logos > a:nth-child(4) .company-logo {
+	width: auto;
+	height: 34px;
+}
+
+.logo-strip-logos > a:hover .company-logo,
+.logo-strip-logos > a:focus-visible .company-logo {
+	filter: grayscale(0);
+	opacity: 1;
+	transform: translateY(-2px);
+}
+
+@media (max-width: 1023px) {
+	.logo-strip-logos {
+		display: grid;
+		grid-template-columns: repeat(2, auto);
+		justify-content: center;
+		align-items: center;
+		gap: 1.25rem clamp(2rem, 7vw, 3rem);
+	}
+}
+
+@media (max-width: 540px) {
+	.logo-strip-inner { padding-block: 2rem; }
+	.logo-strip-logos { gap: 1rem 2rem; }
+	.logo-strip-logos > a { min-height: 44px; }
+	.company-logo { width: 36px; height: 36px; min-height: 28px; }
+	.logo-strip-logos > a:nth-child(2) .company-logo,
+	.logo-strip-logos > a:nth-child(4) .company-logo { width: auto; height: 32px; }
+}
